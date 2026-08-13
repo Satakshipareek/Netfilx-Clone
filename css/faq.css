@@ -1,0 +1,172 @@
+.faq-section {
+  padding: 60px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border-color);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 20px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  text-align: left;
+  margin-bottom: 2px;
+  transition: background var(--transition-fast);
+}
+
+.faq-question:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.faq-icon {
+  font-size: 1.4rem;
+  transition: transform var(--transition-fast);
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  transition: max-height var(--transition-med), padding var(--transition-med);
+  font-size: 1rem;
+  color: var(--text-primary);
+  padding: 0 20px;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding: 0 20px 22px;
+}
+
+/* Auth Modal */
+.auth-modal .modal-content {
+  grid-template-columns: 1fr;
+  max-width: 460px;
+  padding: 40px;
+  position: relative;
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-form input {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.auth-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  min-height: 18px;
+}
+
+.auth-submit {
+  margin-top: 6px;
+  padding: 14px;
+  background: var(--netflix-red);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.auth-submit:hover {
+  background: var(--netflix-red-dark);
+}
+
+.auth-switch {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-switch button {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3000;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  border-left: 4px solid var(--netflix-red);
+  color: var(--text-primary);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--card-shadow);
+  font-size: 0.9rem;
+  min-width: 240px;
+  transform: translateX(20px);
+  opacity: 0;
+  animation: toast-in 0.3s var(--ease) forwards, toast-out 0.3s var(--ease) 2.7s forwards;
+}
+
+.toast.success { border-left-color: #46d369; }
+.toast.error { border-left-color: #ff6b6b; }
+
+@keyframes toast-in {
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+  to { transform: translateX(20px); opacity: 0; }
+}
+
+/* Profile panels (My List / History) */
+.panel-section {
+  padding: 40px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel-empty {
+  color: var(--text-secondary);
+  padding: 20px 0;
+}

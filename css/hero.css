@@ -1,0 +1,92 @@
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.2) 0%, var(--bg-primary) 92%),
+    linear-gradient(120deg, #3a0a0a 0%, #1a1a1a 55%, #141414 100%);
+  padding-top: var(--nav-height);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(229, 9, 20, 0.25), transparent 60%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+}
+
+.hero-text {
+  max-width: 640px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-email-form {
+  display: flex;
+  gap: 10px;
+  flex: 1 1 420px;
+}
+
+.hero-email-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.hero-email-form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.hero-get-started {
+  background: var(--netflix-red);
+  color: #fff;
+  padding: 0 22px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hero-get-started:hover {
+  background: var(--netflix-red-dark);
+}

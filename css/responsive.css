@@ -1,0 +1,42 @@
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero-title { font-size: 2.4rem; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
+  .modal-content { grid-template-columns: 240px 1fr; }
+}
+
+/* Small tablet / large mobile */
+@media (max-width: 768px) {
+  .navbar-container { width: calc(100% - 30px); padding: 0 15px; }
+  .netflix-logo { font-size: 22px; }
+  .nav-links { display: none; }
+  .container, .search-section, .panel-section, .faq-section { padding-left: 20px; padding-right: 20px; }
+  .section-title { padding-left: 20px; padding-right: 20px; }
+
+  .hero { min-height: 70vh; }
+  .hero-title { font-size: 1.9rem; }
+  .hero-subtitle { font-size: 1.05rem; }
+  .hero-desc { font-size: 0.95rem; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-email-form { flex-direction: column; }
+
+  .movie-card { flex: 0 0 140px; height: 200px; }
+  .movie-rank { font-size: 3.2rem; }
+
+  .modal-content { grid-template-columns: 1fr; max-height: 92vh; }
+  .modal-poster { max-height: 220px; }
+
+  footer { padding: 40px 20px 20px; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .navbar-right { gap: 10px; }
+  .language-selector { display: none; }
+  .hero-title { font-size: 1.5rem; }
+  .movie-card { flex: 0 0 120px; height: 170px; }
+  .auth-modal .modal-content { padding: 24px; }
+  .toast-container { left: 16px; right: 16px; }
+  .toast { min-width: 0; width: 100%; }
+}

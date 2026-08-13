@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Netflix Clone</title>
+
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/navbar.css" />
+<link rel="stylesheet" href="css/hero.css" />
+<link rel="stylesheet" href="css/trending.css" />
+<link rel="stylesheet" href="css/faq.css" />
+<link rel="stylesheet" href="css/footer.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <a href="#" class="netflix-logo">NETFLIX</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-right">
+      <div class="language-selector">
+        <select id="languageSelect" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+      <!-- Signed-out state -->
+      <button class="btn btn-primary" id="signInBtn">Sign In</button>
+
+      <!-- Signed-in state -->
+      <div class="profile-wrapper hidden" id="profileWrapper">
+        <button class="profile-trigger" id="profileTrigger">
+          <span class="profile-avatar" id="profileAvatar">U</span>
+          <span class="caret">▾</span>
+        </button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-dropdown-name" id="profileName">User</div>
+          <button class="dropdown-item" id="myListLink">My List</button>
+          <button class="dropdown-item" id="historyLink">Watch History</button>
+          <button class="dropdown-item" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">Unlimited movies, TV shows, and more</h1>
+      <p class="hero-subtitle">Watch anywhere. Cancel anytime.</p>
+      <p class="hero-desc">
+        Ready to watch? Enter your email to create or restart your membership.
+      </p>
+      <form class="hero-cta" id="getStartedForm">
+        <div class="hero-email-form">
+          <input
+            type="email"
+            id="heroEmail"
+            placeholder="Email address"
+            aria-label="Email address"
+            required
+          />
+        </div>
+        <button type="submit" class="hero-get-started">Get Started &rsaquo;</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Search ===== -->
+  <section class="search-section" id="search">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search movies by title..." aria-label="Search movies" />
+      <button id="searchBtn">Search</button>
+    </div>
+  </section>
+  <p class="search-empty" id="searchEmpty">No movies found matching your search.</p>
+
+  <!-- ===== Trending ===== -->
+  <section class="trending-section" id="trending">
+    <h2 class="section-title">Trending Now</h2>
+    <div class="trending-row">
+      <button class="slider-btn prev" id="prevBtn" aria-label="Scroll left">&#10094;</button>
+      <div class="trending-track" id="trendingTrack"></div>
+      <button class="slider-btn next" id="nextBtn" aria-label="Scroll right">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- ===== My List Panel ===== -->
+  <section class="panel-section hidden" id="myListPanel">
+    <h2 class="section-title" style="padding:0 0 8px;">My List</h2>
+    <div class="panel-grid" id="myListGrid"></div>
+    <p class="panel-empty hidden" id="myListEmpty">You haven't added any movies to My List yet.</p>
+  </section>
+
+  <!-- ===== Watch History Panel ===== -->
+  <section class="panel-section hidden" id="historyPanel">
+    <h2 class="section-title" style="padding:0 0 8px;">Watch History</h2>
+    <div class="panel-grid" id="historyGrid"></div>
+    <p class="panel-empty hidden" id="historyEmpty">You haven't watched anything yet.</p>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section" id="faq">
+    <h2 class="section-title" style="padding:0 0 16px;">Frequently Asked Questions</h2>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+</main>
+
+<!-- ===== Movie Details Modal ===== -->
+<div class="modal-overlay" id="movieModal">
+  <div class="modal-content">
+    <button class="modal-close" id="movieModalClose" aria-label="Close">&times;</button>
+    <img class="modal-poster" id="modalPoster" src="" alt="" />
+    <div class="modal-info">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-meta">
+        <span id="modalYear"></span>
+        <span class="rating" id="modalRating"></span>
+        <span id="modalGenre"></span>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary modal-play" id="modalPlayBtn">▶ Play</button>
+        <button class="btn btn-outline" id="modalListBtn">+ My List</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Auth Modal ===== -->
+<div class="modal-overlay auth-modal" id="authModal">
+  <div class="modal-content">
+    <button class="modal-close" id="authModalClose" aria-label="Close">&times;</button>
+
+    <!-- Sign In Form -->
+    <div id="signInView">
+      <h2 class="auth-title">Sign In</h2>
+      <form class="auth-form" id="signInForm">
+        <input type="email" id="signInEmail" placeholder="Email" required />
+        <input type="password" id="signInPassword" placeholder="Password" required />
+        <p class="auth-error" id="signInError"></p>
+        <button type="submit" class="auth-submit">Sign In</button>
+      </form>
+      <p class="auth-switch">
+        New to Netflix? <button id="showSignUp">Sign up now</button>
+      </p>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signUpView" class="hidden">
+      <h2 class="auth-title">Sign Up</h2>
+      <form class="auth-form" id="signUpForm">
+        <input type="text" id="signUpName" placeholder="Full name" required />
+        <input type="email" id="signUpEmail" placeholder="Email" required />
+        <input type="password" id="signUpPassword" placeholder="Password" required />
+        <p class="auth-error" id="signUpError"></p>
+        <button type="submit" class="auth-submit">Sign Up</button>
+      </form>
+      <p class="auth-switch">
+        Already have an account? <button id="showSignIn">Sign in</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">NETFLIX</div>
+    <ul class="footer-links">
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Help Center</a></li>
+      <li><a href="#">Account</a></li>
+      <li><a href="#">Media Center</a></li>
+      <li><a href="#">Investor Relations</a></li>
+      <li><a href="#">Jobs</a></li>
+      <li><a href="#">Ways to Watch</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Cookie Preferences</a></li>
+      <li><a href="#">Corporate Information</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+    <div class="footer-lang">
+      <select aria-label="Select language">
+        <option>English</option>
+        <option>Español</option>
+      </select>
+    </div>
+    <p class="footer-meta">This is a demo / portfolio project inspired by Netflix's UI. Not affiliated with Netflix, Inc.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 A responsive Netflix-inspired streaming platform UI built with **HTML5, CSS3, and vanilla JavaScript (ES6+ modules)**.
 
 > Demo / portfolio project. Not affiliated with Netflix, Inc. Movie posters are generic placeholder images, not real artwork.
-
+Live Demo - https://netfilx-clone-lake.vercel.app/ 
 ## Features
 
 - Netflix-style hero section with "Get Started" email capture
